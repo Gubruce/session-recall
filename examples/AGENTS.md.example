@@ -1,0 +1,19 @@
+# Workspace steering
+
+Add the block below to the `AGENTS.md` (or `CLAUDE.md`) at the root of every
+workspace where you want session recall to fire automatically. This workspace
+file is the only automatic channel: it is injected per workspace and never leaks
+into unrelated conversations.
+
+Keep the file to navigation pointers — nothing else belongs in it.
+
+---
+
+- **Prior-session recall.** This workspace keeps a session ledger.
+  If the user asks to continue work that happened in a **previous** conversation
+  (triggers like "继续上次", "接着之前的活干", "我们做到哪了", "还剩什么没干",
+  "last time", "where were we"), load the `session-recall` skill and follow it —
+  including its mandatory confirmation of *which* prior session before any work
+  resumes.
+  Do not trigger on "先到这" / wrapping up mid-task: that only means append a
+  ledger entry (the skill's write step), not a resume.

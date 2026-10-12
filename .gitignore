@@ -1,0 +1,8 @@
+# Operating system / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Real ledgers are personal state and never belong in this repository
+state/
+archive/
